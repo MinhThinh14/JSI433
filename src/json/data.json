@@ -1,0 +1,76 @@
+{
+  "weapons": [
+    {
+      "id": "N001",
+      "name": "Bom Nhiệt Hạch Mark-VI",
+      "type": "fusion",
+      "nuclearProgress": 75,
+      "overallProgress": 45,
+      "status": "building",
+      "startDate": "2023-01-15",
+      "description": "Bom nhiệt hạch thế hệ mới, sức công phá 50 megaton",
+      "yield": "50 MT",
+      "priority": "high"
+    },
+    {
+      "id": "N002",
+      "name": "Bom Phân Hạch B83",
+      "type": "fission",
+      "nuclearProgress": 100,
+      "overallProgress": 100,
+      "status": "completed",
+      "startDate": "2022-11-20",
+      "description": "Bom phân hạch chiến thuật, sức công phá 1.2 megaton",
+      "yield": "1.2 MT",
+      "priority": "medium"
+    },
+    {
+      "id": "N003",
+      "name": "Bom Neutron W70",
+      "type": "neutron",
+      "nuclearProgress": 60,
+      "overallProgress": 30,
+      "status": "paused",
+      "startDate": "2023-03-10",
+      "description": "Bom neutron chiến thuật, giảm thiểu phá hủy cơ sở hạ tầng",
+      "yield": "1 KT",
+      "priority": "low"
+    },
+    {
+      "id": "N004",
+      "name": "Bom Nhiệt Hạch B61",
+      "type": "fusion",
+      "nuclearProgress": 90,
+      "overallProgress": 70,
+      "status": "building",
+      "startDate": "2023-02-20",
+      "description": "Bom nhiệt hạch đa năng, có thể điều chỉnh sức công phá",
+      "yield": "340 KT",
+      "priority": "high"
+    },
+    {
+      "id": "N005",
+      "name": "ICBM Trident II",
+      "type": "fusion",
+      "nuclearProgress": 85,
+      "overallProgress": 60,
+      "status": "building",
+      "startDate": "2023-04-05",
+      "description": "Tên lửa đạn đạo xuyên lục địa, tầm bắn 12,000 km",
+      "yield": "475 KT",
+      "priority": "high"
+    },
+    {
+      "id": "N006",
+      "name": "Bom Chiến Thuật B61-12",
+      "type": "fission",
+      "nuclearProgress": 100,
+      "overallProgress": 100,
+      "status": "completed",
+      "startDate": "2022-09-15",
+      "description": "Bom chiến thuật có độ chính xác cao",
+      "yield": "50 KT",
+      "priority": "medium"
+    }
+  ]
+}

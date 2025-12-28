@@ -1,0 +1,444 @@
+/* launch.css - Styles cho trang Chọn & Phóng */
+
+/* Kế thừa styles từ common.css */
+@import url('common.css');
+
+/* Launch System Layout */
+.launch-system {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Panel chung */
+.weapons-panel,
+.map-panel {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+}
+
+.panel-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 3px solid #e94560;
+}
+
+.panel-header i {
+    font-size: 1.8rem;
+    color: #4dccbd;
+}
+
+.panel-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Weapons List */
+.weapons-list {
+    padding: 20px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.loading i {
+    font-size: 2rem;
+    color: #0f3460;
+    margin-bottom: 15px;
+}
+
+.loading p {
+    font-size: 1rem;
+    color: #888;
+}
+
+/* Weapon Card */
+.weapon-card {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.weapon-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    border-color: #4dccbd;
+}
+
+.weapon-card.active {
+    border-color: #e94560;
+    background: linear-gradient(135deg, #fff5f7 0%, #fff 100%);
+    border-left: 5px solid #e94560;
+}
+
+.weapon-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.weapon-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+    min-width: 40px;
+}
+
+.weapon-info {
+    flex: 1;
+}
+
+.weapon-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.weapon-id {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+    background: #e9ecef;
+    padding: 3px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.weapon-yield {
+    background: linear-gradient(135deg, #e94560 0%, #ff6b9d 100%);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(233, 69, 96, 0.2);
+}
+
+.weapon-specs {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+/* Progress Section */
+.progress-section {
+    margin-bottom: 15px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.progress-label span:first-child {
+    color: #1a1a2e;
+}
+
+.progress-label span:last-child {
+    color: #e94560;
+    font-weight: 600;
+}
+
+.progress-container {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.progress-nuclear {
+    background: linear-gradient(90deg, #ff9800, #ff5722);
+}
+
+.progress-overall {
+    background: linear-gradient(90deg, #2196F3, #3F51B5);
+}
+
+/* Weapon Status */
+.weapon-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #e0e0e0;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-building {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.status-paused {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.weapon-type {
+    background: #e8f4f8;
+    color: #0c5460;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Map Container */
+.map-container {
+    position: relative;
+    height: 600px;
+    background: #1a1a2e;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px;
+}
+
+.world-map {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+}
+
+.map-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.3) 0%, rgba(15, 52, 96, 0.2) 100%);
+}
+
+.map-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* Selection Info */
+.selection-info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 20px;
+    border-radius: 8px;
+    border-left: 5px solid #e94560;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 300px;
+    z-index: 10;
+}
+
+.selection-info i {
+    color: #e94560;
+    font-size: 1.2rem;
+}
+
+.selection-info span {
+    font-weight: 600;
+    color: #1a1a2e;
+    font-size: 1rem;
+}
+
+/* Map Instructions */
+.map-instructions {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.instruction-box {
+    background: rgba(26, 26, 46, 0.9);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 2px solid #4dccbd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.instruction-box i {
+    color: #4dccbd;
+    font-size: 1.2rem;
+}
+
+/* Target Marker */
+.target-marker {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #e94560;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.5);
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    animation: pulse 2s infinite;
+}
+
+.target-marker::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(233, 69, 96, 0.3);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.target-info {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(26, 26, 46, 0.95);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid #4dccbd;
+    display: none;
+}
+
+.target-marker:hover .target-info {
+    display: block;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(233, 69, 96, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(233, 69, 96, 0);
+    }
+}
+
+/* Error Message */
+.error-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: #721c24;
+}
+
+.error-message i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #dc3545;
+}
+
+.error-message p {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .launch-system {
+        grid-template-columns: 1fr;
+    }
+    
+    .weapons-list {
+        max-height: 400px;
+    }
+    
+    .map-container {
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .panel-header {
+        padding: 15px;
+    }
+    
+    .weapons-list,
+    .map-container {
+        margin: 10px;
+    }
+    
+    .selection-info {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+    
+    .instruction-box {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        text-align: center;
+    }
+}

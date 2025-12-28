@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Đầu Đạn - Kho Vũ Khí Chiến Lược</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts cho tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS của hệ thống -->
+    <link rel="stylesheet" href="src/css/common.css">
+    <link rel="stylesheet" href="src/css/weapon-management.css"> <!-- hoặc file CSS riêng cho từng trang -->
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-radiation-alt"></i>
+                    <h1>Quản Lý Kho Vũ Khí Chiến Lược</h1>
+                </div>
+
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Trang Chủ</a></li>
+                        <li><a href="weapon-management.html" class="active">Quản Lý Đầu Đạn</a></li>
+                        <li><a href="launch.html">Chọn & Phóng</a></li>
+                        <li><a href="account.html">Tài Khoản</a></li>
+                    </ul>
+                </nav>
+
+                <div class="user-actions">
+                    <div class="user-info">
+                        <i class="fas fa-user-shield"></i>
+                        <span id="user-display">Admin</span>
+                    </div>
+                    <button class="btn btn-danger" id="logout-btn">Đăng Xuất</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fas fa-bomb"></i>
+                    <h2>Quản Lý Đầu Đạn Hạt Nhân</h2>
+                </div>
+                <button class="btn btn-primary" id="add-weapon-btn">
+                    <i class="fas fa-plus"></i> Thêm Đầu Đạn Mới
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="stat-number" id="total-weapons">0</div>
+                    <div class="stat-label">Tổng Số Đầu Đạn</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="stat-number" id="building-count">0</div>
+                    <div class="stat-label">Đang Chế Tạo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--danger-color);">
+                        <i class="fas fa-pause-circle"></i>
+                    </div>
+                    <div class="stat-number" id="paused-count">0</div>
+                    <div class="stat-label">Tạm Dừng</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success-color);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number" id="completed-count">0</div>
+                    <div class="stat-label">Hoàn Thành</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Tìm kiếm theo tên đầu đạn...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="filters">
+                    <select class="filter-select" id="status-filter">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="building">Đang chế tạo</option>
+                        <option value="paused">Tạm dừng</option>
+                        <option value="completed">Hoàn thành</option>
+                    </select>
+                    <select class="filter-select" id="type-filter">
+                        <option value="">Tất cả loại</option>
+                        <option value="fission">Phân hạch</option>
+                        <option value="fusion">Nhiệt hạch</option>
+                        <option value="neutron">Neutron</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Weapons Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên Đầu Đạn</th>
+                            <th>Loại</th>
+                            <th>Tiến Độ Lõi</th>
+                            <th>Tiến Độ Tổng</th>
+                            <th>Trạng Thái</th>
+                            <th>Ngày Bắt Đầu</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="weapons-table-body">
+                        <!-- Dữ liệu sẽ được thêm bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Weapon Modal -->
+    <!-- Add/Edit Weapon Modal -->
+    <div class="modal" id="weapon-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Thêm Đầu Đạn Mới</h3>
+                <button type="button" class="close" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Sửa tất cả các input trong modal form -->
+                <form id="weapon-form">
+                    <input type="hidden" id="weapon-id" name="weapon-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weapon-name">Tên Đầu Đạn *</label>
+                            <input type="text" id="weapon-name" name="weapon-name" required
+                                placeholder="Nhập tên đầu đạn">
+                        </div>
+                        <div class="form-group">
+                            <label for="weapon-type">Loại Đầu Đạn *</label>
+                            <select id="weapon-type" name="weapon-type" required>
+                                <option value="">Chọn loại</option>
+                                <option value="fission">Bom Phân Hạch</option>
+                                <option value="fusion">Bom Nhiệt Hạch</option>
+                                <option value="neutron">Bom Neutron</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nuclear-progress">Tiến Độ Lõi Hạt Nhân (%) *</label>
+                            <input type="number" id="nuclear-progress" name="nuclear-progress" min="0" max="100"
+                                required placeholder="0-100">
+                        </div>
+                        <div class="form-group">
+                            <label for="overall-progress">Tiến Độ Tổng Thể (%) *</label>
+                            <input type="number" id="overall-progress" name="overall-progress" min="0" max="100"
+                                required placeholder="0-100">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weapon-status">Trạng Thái *</label>
+                            <select id="weapon-status" name="weapon-status" required>
+                                <option value="">Chọn trạng thái</option>
+                                <option value="building">Đang chế tạo</option>
+                                <option value="paused">Tạm dừng</option>
+                                <option value="completed">Hoàn thành</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="start-date">Ngày Bắt Đầu *</label>
+                            <input type="date" id="start-date" name="start-date" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weapon-yield">Sức Công Phá</label>
+                            <input type="text" id="weapon-yield" name="weapon-yield" placeholder="VD: 50 MT, 1.2 KT">
+                        </div>
+                        <div class="form-group">
+                            <label for="weapon-priority">Mức Độ Ưu Tiên</label>
+                            <select id="weapon-priority" name="weapon-priority">
+                                <option value="low">Thấp</option>
+                                <option value="medium" selected>Trung bình</option>
+                                <option value="high">Cao</option>
+                                <option value="critical">Tối quan trọng</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="weapon-description">Mô Tả Chi Tiết</label>
+                        <textarea id="weapon-description" name="weapon-description" rows="3"
+                            placeholder="Mô tả đặc điểm kỹ thuật, ứng dụng..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-danger" id="cancel-btn">Hủy</button>
+                        <button type="submit" class="btn btn-primary" id="save-btn">Lưu Đầu Đạn</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Hệ Thống Quản Lý Kho Vũ Khí Chiến Lược Hạt Nhân &copy; 2023</p>
+            <p>Dự án đào tạo - Không sử dụng cho mục đích thực tế</p>
+        </div>
+    </footer>
+
+    <!-- Firebase Core - COMPAT VERSION -->
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js" defer></script>
+
+    <!-- Load config -->
+    <script src="src/js/firebase-config.js" defer></script>
+    <script src="src/js/weapon-management.js" defer></script>
+</body>
+
+</html>

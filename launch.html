@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Chọn Bom & Bản Đồ Phóng</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts cho tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS của hệ thống -->
+    <link rel="stylesheet" href="src/css/common.css">
+    <link rel="stylesheet" href="src/css/launch.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <h1>Quản Lý Kho Vũ Khí Chiến Lược</h1>
+                </div>
+
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Trang Chủ</a></li>
+                        <li><a href="weapon-management.html">Quản Lý Đầu Đạn</a></li>
+                        <li><a href="launch.html" class="active">Chọn & Phóng</a></li>
+                        <li><a href="account.html">Tài Khoản</a></li>
+                    </ul>
+                </nav>
+
+                <div class="user-actions">
+                    <div class="user-info">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Operator</span>
+                    </div>
+                    <button class="btn btn-danger" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Đăng Xuất
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="page-title">
+                <h2>
+                    <i class="fas fa-crosshairs"></i>
+                    HỆ THỐNG CHỌN BOM & BẢN ĐỒ PHÓNG
+                </h2>
+            </div>
+
+            <div class="launch-system">
+                <!-- Weapons Panel -->
+                <div class="weapons-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-bomb"></i>
+                        <h3>KHO VŨ KHÍ CHIẾN LƯỢC</h3>
+                    </div>
+
+                    <div class="weapons-list" id="weaponsList">
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Đang tải dữ liệu vũ khí...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Panel -->
+                <div class="map-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-map"></i>
+                        <h3>BẢN ĐỒ MỤC TIÊU</h3>
+                    </div>
+
+                    <div class="map-container">
+                        <!-- World Map Image -->
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg"
+                            alt="Bản đồ thế giới" class="world-map">
+
+                        <div class="map-overlay"></div>
+                        <div class="map-grid"></div>
+
+                        <!-- Selection Info -->
+                        <div class="selection-info" id="selectionInfo">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Chưa có đầu đạn nào được chọn</span>
+                        </div>
+
+                        <!-- Instructions -->
+                        <div class="map-instructions">
+                            <div class="instruction-box">
+                                <i class="fas fa-mouse-pointer"></i>
+                                Click vào bản đồ để đánh dấu mục tiêu
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Hệ Thống Quản Lý & Phóng Tên Lửa Chiến Lược &copy; 2024</p>
+            <p>Dự án đào tạo - Không sử dụng cho mục đích thực tế</p>
+        </div>
+    </footer>
+
+    <!-- Firebase Core - COMPAT VERSION -->
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js" defer></script>
+
+    <!-- Load config -->
+    <script src="src/js/firebase-config.js" defer></script>
+
+    <!-- Load main logic -->
+    <script src="src/js/launch.js" defer></script>
+</body>
+
+</html>

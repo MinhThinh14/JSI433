@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - Quản Lý Kho Vũ Khí Chiến Lược</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="src/css/auth-styles.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="logo">
+                <i class="fas fa-radiation-alt"></i>
+                <h1>Quản Lý Kho Vũ Khí Chiến Lược Hạt Nhân</h1>
+            </div>
+            <p class="auth-subtitle">Hệ thống quản lý đầu đạn hạt nhân</p>
+        </div>
+
+        <div class="auth-form-container">
+            <div class="auth-form">
+                <h2 class="auth-title"><i class="fas fa-sign-in-alt"></i> Đăng Nhập Hệ Thống</h2>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username"><i class="fas fa-user"></i> Tên đăng nhập hoặc Email</label>
+                        <input type="text" id="username" name="username" required
+                            placeholder="Nhập tên đăng nhập hoặc email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Mật khẩu</label>
+                        <input type="password" id="password" name="password" required placeholder="Nhập mật khẩu">
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Ghi nhớ đăng nhập
+                        </label>
+                        <a href="#" class="forgot-password">Quên mật khẩu?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-auth">
+                        <i class="fas fa-sign-in-alt"></i> Đăng Nhập
+                    </button>
+
+                    <div class="auth-switch">
+                        <p>Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="auth-info">
+                <h3>Hệ Thống Quản Lý Kho Vũ Khí Chiến Lược</h3>
+                <p>Dự án đào tạo giúp học viên xây dựng website quản lý đơn giản nhưng trực quan, hỗ trợ theo dõi tiến
+                    độ chế tạo bom và các thông tin quan trọng.</p>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Xác thực người dùng</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Phân quyền Admin/User</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bomb"></i>
+                        <span>Quản lý đầu đạn</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Theo dõi tiến độ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="security-notice">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>CẢNH BÁO: Đây là hệ thống mô phỏng cho mục đích đào tạo. Không chứa thông tin thực về vũ khí hạt nhân.
+            </p>
+        </div>
+    </div>
+
+    <!-- Firebase Core - COMPAT VERSION -->
+    <!-- THỨ TỰ RẤT QUAN TRỌNG: app trước, services sau -->
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-storage-compat.js"defer></script>
+
+    <!-- Load config SAU KHI tất cả Firebase scripts đã load -->
+    <script src="src/js/firebase-config.js"defer></script>
+    
+    
+    <!-- Load login logic -->
+    <script src="src/js/login.js"defer></script>
+</body>
+
+</html>
